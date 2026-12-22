@@ -2,6 +2,8 @@
 
 **Application Support Analyst** · Building practical automations that make everyday life easier
 
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Jibril_Abdulkadir-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://ca.linkedin.com/in/jibril-abdulkadir-815660238)
+
 Welcome to my GitHub! Everything here is built around a simple goal: **automate repetitive tasks, connect the tools and devices I actually use every day, and keep them running reliably in the background with zero babysitting.**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -16,10 +18,14 @@ Welcome to my GitHub! Everything here is built around a simple goal: **automate 
 
 ## Featured Projects
 
-### 🏠 Smart Home & Cross-Machine Failover
-- **[telus-apple-home](https://github.com/JibrilAbdulkadir14/telus-apple-home)** — Integrates **TELUS SmartHome Security** (Qolsys IQ panel, smart locks, sensors, thermostat), **Sony Bravia TV**, and **Dyson** devices natively into **Apple Home** via Homebridge.
-  - One-command automated setup on **macOS** (`launchd`) and **Windows** (with native Windows `dnsapi.dll` mDNS registration), plus a **Docker Compose** stack for NAS deployment.
-  - Built-in **MacBook-Primary / Windows-Secondary Wi-Fi Standby Valve** that automatically hands off Homebridge when my laptop sleeps and pauses Windows within seconds when it wakes—preventing duplicate logins or QR re-pairing.
+### 🏠 Flagship Project: [telus-apple-home](https://github.com/JibrilAbdulkadir14/telus-apple-home)
+> *It's really annoying when platforms you use every day aren't integrated, right? I wanted my TELUS SmartHome Security inside Apple Home, and when there wasn't an official way to connect them, I built the integration myself.*
+
+My biggest project to date—turning a closed security ecosystem into a native, local-first **Apple Home** experience with automatic multi-machine failover:
+- **Unified Apple Home Control (Zero VMs):** Bridges **15+ TELUS / Qolsys IQ devices** (alarm panel `Stay` / `Away` / `Off`, smart door locks, door/window & motion sensors, smoke/CO detectors, smart thermostat, and doorbell/camera motion alerts) alongside **Sony Bravia TV** and **Dyson** devices directly into iPhone & Mac Apple Home via Homebridge.
+- **One-Command macOS & Windows Setup:** Single-command bootstrap scripts for **macOS** (`launchd` auto-start) and **Windows**—including a custom native Windows OS mDNS bridge (`dnsapi.dll` P/Invoke) so HomeKit discovery stays rock-solid without Linux VMs or flaky third-party responders.
+- **Automatic MacBook ↔ Windows Wi-Fi Standby Valve:** Automatically pulls HomeKit pairing over home Wi-Fi (zero manual backup copying or QR re-scanning) and coordinates both computers in real time—my **MacBook Pro** runs as primary when open (pausing Windows within ~10s so there are never double logins), and my **Windows PC** automatically takes over ~30s after the MacBook sleeps.
+- **NAS-Ready Architecture:** Includes a one-step **Docker Compose** stack (`Homebridge` + optional `Scrypted` camera profile) for seamless migration to an always-on NAS.
 
 ### 🎧 Serverless Podcast Playlist Automation
 - **[WTJplaylistsync](https://github.com/JibrilAbdulkadir14/WTJplaylistsync)** · **[general-podcast-automation](https://github.com/JibrilAbdulkadir14/general-podcast-automation)** · **[poli-podcasts](https://github.com/JibrilAbdulkadir14/poli-podcasts)**
