@@ -7,11 +7,8 @@
 Welcome to my GitHub! Everything here is built around a simple goal: **automate repetitive tasks, connect the tools and devices I actually use every day, and keep them running reliably in the background with zero babysitting.**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Apple HomeKit](https://img.shields.io/badge/Apple_HomeKit-000000?style=flat-square&logo=apple&logoColor=white)
 
 ---
@@ -25,7 +22,6 @@ My biggest project to date—turning a closed security ecosystem into a native, 
 - **Unified Apple Home Control (Zero VMs):** Bridges **15+ TELUS / Qolsys IQ devices** (alarm panel `Stay` / `Away` / `Off`, smart door locks, door/window & motion sensors, smoke/CO detectors, smart thermostat, and doorbell/camera motion alerts) alongside **Sony Bravia TV** and **Dyson** devices directly into iPhone & Mac Apple Home via Homebridge.
 - **One-Command macOS & Windows Setup:** Single-command bootstrap scripts for **macOS** (`launchd` auto-start) and **Windows**—including a custom native Windows OS mDNS bridge (`dnsapi.dll` P/Invoke) so HomeKit discovery stays rock-solid without Linux VMs or flaky third-party responders.
 - **Automatic MacBook ↔ Windows Wi-Fi Standby Valve:** Automatically pulls HomeKit pairing over home Wi-Fi (zero manual backup copying or QR re-scanning) and coordinates both computers in real time—my **MacBook Pro** runs as primary when open (pausing Windows within ~10s so there are never double logins), and my **Windows PC** automatically takes over ~30s after the MacBook sleeps.
-- **NAS-Ready Architecture:** Includes a one-step **Docker Compose** stack (`Homebridge` + optional `Scrypted` camera profile) for seamless migration to an always-on NAS.
 
 ### 🎧 Serverless Podcast Playlist Automation
 - **[WTJplaylistsync](https://github.com/JibrilAbdulkadir14/WTJplaylistsync)** · **[general-podcast-automation](https://github.com/JibrilAbdulkadir14/general-podcast-automation)** · **[poli-podcasts](https://github.com/JibrilAbdulkadir14/poli-podcasts)**
