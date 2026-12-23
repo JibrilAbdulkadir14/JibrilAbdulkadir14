@@ -31,7 +31,7 @@ My biggest project to date—turning a closed security ecosystem into a native, 
   - Coordinated across repositories via a **shared, zero-secret `HTTP 429 Retry-After` cooldown gate**, backed by read-only preflight checks, post-write playlist verification, and offline `unittest` suites.
 
 ### 🔄 Automated Media Transfers & Chronological Ordering
-- **[youtubers-auto-saver](https://github.com/JibrilAbdulkadir14/youtubers-auto-saver)** · **[wtj-collections](https://github.com/JibrilAbdulkadir14/wtj-collections)** · **`movingMediaRouter`**
+- **[youtubers-auto-saver](https://github.com/JibrilAbdulkadir14/youtubers-auto-saver)** · **[wtj-collections](https://github.com/JibrilAbdulkadir14/wtj-collections)** · **`movingMediaRouter`** *(Private)*
   - Cloud-scheduled Python + GitHub Actions workflows for automated **media transfers**, deduplication, and strict **chronological ordering** across collections and channels.
   - Built with resumable catalog caching, encrypted state cursors, endpoint-aware pacing, and automatic rate-limit cooldowns so transfers stay reliable and ordered without manual upkeep.
 
