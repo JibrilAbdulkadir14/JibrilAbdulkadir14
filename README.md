@@ -30,10 +30,10 @@ My biggest project to date—turning a closed security ecosystem into a native, 
   - Cloud-hosted Python + GitHub Actions pipelines running on staggered schedules to add unplayed Spotify podcast episodes, clear finished episodes, remove duplicates, and keep playlists sorted **newest-first**.
   - Coordinated across repositories via a **shared, zero-secret `HTTP 429 Retry-After` cooldown gate**, backed by read-only preflight checks, post-write playlist verification, and offline `unittest` suites.
 
-### ⚙️ Private Cloud Workflows
-Alongside my public repos, I run private GitHub Actions pipelines for personal media & archive management:
-- **Chronological Collection Curators:** Resumable, cache-backed sync jobs with endpoint-aware pacing, automatic rate-limit circuit breakers, and strict chronological ordering checks.
-- **Cross-Platform Media Router:** Scheduled multi-channel media forwarding with encrypted state cursors and zero local runtime dependencies.
+### 🔄 Automated Media Transfers & Chronological Ordering
+- **[youtubers-auto-saver](https://github.com/JibrilAbdulkadir14/youtubers-auto-saver)** · **[wtj-collections](https://github.com/JibrilAbdulkadir14/wtj-collections)** · **`movingMediaRouter`**
+  - Cloud-scheduled Python + GitHub Actions workflows for automated **media transfers**, deduplication, and strict **chronological ordering** across collections and channels.
+  - Built with resumable catalog caching, encrypted state cursors, endpoint-aware pacing, and automatic rate-limit cooldowns so transfers stay reliable and ordered without manual upkeep.
 
 ---
 
