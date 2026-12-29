@@ -17,13 +17,13 @@ Welcome to my GitHub! Everything here is built around a simple goal: **automate 
 ## Featured Projects
 
 ### 🏠 Flagship Project: [telus-apple-home](https://github.com/JibrilAbdulkadir14/telus-apple-home)
-> *It's really annoying when platforms you use every day aren't integrated, right? I wanted my TELUS SmartHome Security inside Apple Home, and when there wasn't an official way to connect them, I built the integration myself.*
+> *It's really annoying when platforms you use every day aren't integrated, right? I wanted my TELUS SmartHome Security, cameras, and home appliances inside Apple Home, and when there wasn't an official way to connect them, I built the integration myself.*
 
-My biggest project to date—turning closed smart-home ecosystems into a native, local-first **Apple Home** experience with encrypted multi-machine sync and automatic failover:
-- **Unified Apple Home Control (Zero VMs):** Bridges **15+ TELUS / Qolsys IQ devices** (alarm panel `Stay` / `Away` / `Off`, smart door locks, door/window & motion sensors, smoke/CO detectors, smart thermostat, and doorbell/camera motion alerts) alongside **Sony Bravia TVs** (with custom IRCC remote function tiles), **Dyson** air purifiers, and **Whirlpool Smart Washers & Dryers** directly into iPhone & Mac Apple Home via isolated Child Bridges.
-- **One-Command macOS & Windows Setup:** Single-command bootstrap scripts for **macOS** (`launchd` auto-start) and **Windows**—including a custom native Windows OS mDNS bridge (`dnsapi.dll` P/Invoke), `127.0.0.1` localhost-hardened pairing portals, and owner-only filesystem ACLs.
-- **Encrypted MacBook ↔ Windows Sync & Standby Valve:** Bidirectional **X25519 + AES-256-GCM** LAN sync keeps devices, pairings, and encrypted vaults mapped across both computers automatically, while the **MacBook-First Standby Valve** runs my **MacBook Pro** as primary when open and seamlessly fails over to my **Windows PC** ~30s after the MacBook sleeps.
-- **24/7 Docker Ready:** Includes a one-step **Docker Compose** stack (`Homebridge` + optional `Scrypted` camera profile) and read-only **Python** health & status inspector (`status.py`).
+My biggest project to date—turning closed smart-home ecosystems into a native, local-first **Apple Home** experience with encrypted multi-machine sync, automatic failover, and turnkey 24/7 NAS deployment:
+- **Unified Apple Home Ecosystem (Zero VMs):** Bridges **15+ TELUS / Qolsys IQ devices** (alarm panel `Stay` / `Away` / `Off`, smart locks, garage doors, door/window & motion sensors, smoke/CO detectors, and smart thermostat) alongside **Live TELUS Outdoor Cameras & Doorbell** (`ADC-V723`, `ADC-V722W`, `ADC-VDB105`), **Sony Bravia TVs** (with IRCC & HDMI-CEC TELUS Optik remote controls), **Dyson** air purifiers, **Whirlpool Smart Washers & Dryers**, and a **Peloton Smart Bike** directly into iPhone, Mac & Apple TV via isolated Child Bridges.
+- **Zero-Disk Live Camera Streaming:** Custom in-memory **Janus WebRTC (`werift`) + WebSocket media proxy + `FFmpeg` HomeKit SRTP** pipeline streams live outdoor camera feeds and Doorbell Picture-in-Picture popups directly into Apple Home using the single existing TELUS session—writing **0 bytes** to local storage while preserving TELUS Cloud motion clips.
+- **Custom Smart Appliance Child Bridges:** Bundled **Whirlpool Laundry** (`6th Sense` + `AWS IoT` SigV4 MQTT with live countdown & cycle-complete alerts), **Peloton Bike** (`Auth0 PKCE` with AES-256-GCM vault & automatic Dyson post-ride cooldown hold), and **Dyson** (1-click OTP + local MQTT IP auto-discovery), all bound strictly to `127.0.0.1` with owner-only filesystem ACLs.
+- **Encrypted MacBook ↔ Windows ↔ NAS Sync & Standby Valve:** Bidirectional **X25519 + AES-256-GCM** LAN sync maps devices, pairings, and encrypted vaults across machines automatically, while the **MacBook-First Standby Valve** seamlessly fails over between **MacBook Pro** and **Windows**—plus a 1-command **24/7 Always-On NAS Docker stack** (`docker-compose.yml` + `nas-startup.sh`) and read-only **Python** health inspector (`status.py`) so laptops never need to stay awake.
 
 ### 🎧 Serverless Podcast Playlist Automation
 - **[WTJplaylistsync](https://github.com/JibrilAbdulkadir14/WTJplaylistsync)** · **[general-podcast-automation](https://github.com/JibrilAbdulkadir14/general-podcast-automation)** · **[poli-podcasts](https://github.com/JibrilAbdulkadir14/poli-podcasts)**
@@ -46,4 +46,4 @@ My biggest project to date—turning closed smart-home ecosystems into a native,
 
 - **Set-and-Forget Reliability:** Staggered cron schedules, automatic service recovery, and cross-device handoffs so automations stay invisible once deployed.
 - **Safety & Rate-Limit First:** Dry-run previews, read-only health checks, automatic `429` cooldown gates, and offline test suites before touching live APIs.
-- **Cross-Platform Workflow:** Daily driver across **Windows**, **macOS**, **iOS**, and **Linux / GitHub Actions**.
+- **Cross-Platform Workflow:** Daily driver across **Windows**, **macOS**, **iOS**, and **Linux / Docker / GitHub Actions**.
