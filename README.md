@@ -46,5 +46,5 @@ My biggest project to date—turning closed smart-home ecosystems into a native,
 ## How I Build
 
 - **Set-and-Forget Reliability:** Staggered cron schedules, automatic service recovery, and cross-device handoffs so automations stay invisible once deployed.
-- **Safety & Rate-Limit First:** Dry-run previews, read-only health checks, automatic `429` cooldown gates, and offline test suites before touching live APIs. 256 AES Encryption SHA (Post Quantum Computing Encryption)
+- **Safety, Security & Rate-Limit First:** Dry-run previews, read-only health checks, automatic `429` cooldown gates, and offline test suites before touching live APIs. 256 AES Encryption SHA (Post Quantum Computing Encryption) Multiple Layers of Hardening and Security
 - **Cross-Platform Workflow:** Daily driver across **Windows**, **macOS**, **iOS**, and **Linux / Docker / GitHub Actions**.
