@@ -68,5 +68,6 @@ Because these projects connect real home security panels, cameras, smart locks, 
 ## How I Build
 
 - **Set-and-Forget Reliability:** Staggered cron schedules, automatic service recovery, and cross-device handoffs so automations stay invisible once deployed.
-- **Rate-Limit & Preflight Discipline:** Dry-run previews, read-only health inspectors (`status.py`), shared cross-repo `HTTP 429 Retry-After` cooldown gates, and offline test suites before touching live APIs.
+- **Security-By-Default & Multi-Layer Hardening:** Every project is engineered assuming hostile networks and untrusted inputs—combining **256-bit AES-GCM** authenticated encryption at rest, **SHA-256 / HKDF-SHA256 / HMAC-SHA256** integrity & request signing (Grover-resistant 256-bit symmetric strength), ephemeral **X25519 ECDH** forward secrecy in transit, strict **`127.0.0.1` loopback** isolation with `Host`/`Origin`/CSRF guards, owner-only OS filesystem ACLs (`icacls` / `chmod 600`), RAM-only zero-disk media pipelines, runtime token redaction, and automated CI scanners that block any personal data, secrets, or vulnerable dependencies (`npm audit`) before code ever ships.
+- **Safety, Rate-Limit & Preflight Discipline:** Dry-run previews, read-only health inspectors (`status.py`), shared cross-repo `HTTP 429 Retry-After` cooldown gates, and offline test suites before touching live APIs.
 - **Cross-Platform Workflow:** Daily driver across **Windows**, **macOS**, **iOS**, and **Linux / Docker / GitHub Actions**.
