@@ -1,10 +1,10 @@
 # Hi, I'm Jibril Abdulkadir 👋
 
-**Application Support Analyst** · Building practical automations that make everyday life easier
+**Application Support Analyst** · Building practical, security-hardened automations that make everyday life easier
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Jibril_Abdulkadir-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jibril-a-815660238)
 
-Welcome to my GitHub! Everything here is built around a simple goal: **automate repetitive tasks, connect the tools and devices I actually use every day, and keep them running reliably in the background with zero babysitting.**
+Welcome to my GitHub! Everything here is built around a simple goal: **automate repetitive tasks, connect the tools and devices I actually use every day, lock them down with defense-in-depth security, and keep them running reliably in the background with zero babysitting.**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
@@ -12,6 +12,7 @@ Welcome to my GitHub! Everything here is built around a simple goal: **automate 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 ![Apple HomeKit](https://img.shields.io/badge/Apple_HomeKit-000000?style=flat-square&logo=apple&logoColor=white)
+![AES-256-GCM Security](https://img.shields.io/badge/Security-AES--256--GCM_%C2%B7_Hardened-0F766E?style=flat-square)
 
 ---
 
@@ -52,8 +53,20 @@ My biggest project to date—turning closed smart-home ecosystems into a native,
 
 ---
 
+## 🔐 Security & Defense-in-Depth Architecture
+
+Because these projects connect real home security panels, cameras, smart locks, and personal accounts, security is built into every layer rather than bolted on afterward:
+
+- **Authenticated Encryption at Rest (`AES-256-GCM` Vaults):** Custom credential vaults (Whirlpool `6th Sense` / `AWS IoT` sessions, Peloton `Auth0 PKCE` tokens, `RSA-2048` Android ADB keys, and `movingMediaRouter` state cursors) encrypt sensitive payloads at rest with **256-bit AES-256-GCM** (unique 96-bit random IVs + 128-bit integrity tags) written atomically via `0600` temp-file swaps—quantum-resistant symmetric key strength (`256-bit` AES + `SHA-256` / `HMAC-SHA256`) with zero plaintext secrets in repository code.
+- **Forward-Secret LAN Cryptography (`X25519 + HKDF-SHA256 + AES-256-GCM`):** Cross-device synchronization (`MacBook ↔ Windows ↔ NAS`) requires mutual challenge-response authentication, ephemeral **X25519 ECDH** key exchange, **HKDF-SHA256** directional session keys, **AES-256-GCM** encrypted frames, nonce replay protection, per-IP brute-force rate limiting, and a strict data-only allowlist that blocks symlinks, path traversal, and executable/script extensions.
+- **Loopback-Only Portals & CSRF / DNS-Rebinding Guards (`127.0.0.1`):** Local management dashboards and guided pairing UIs bind exclusively to `127.0.0.1` and enforce loopback `Host`, `Origin`, `Content-Security-Policy`, and `X-Frame-Options: DENY` headers—ensuring no other phone, laptop, or guest on Wi-Fi can reach local pairing or admin endpoints.
+- **Least-Privilege OS ACLs, Firewall Isolation & RAM-Only Media:** Automated installers lock runtime folders with owner-only Windows NTFS ACLs (`icacls /inheritance:r`) and POSIX `umask 077` (`chmod 700/600`), restrict LAN firewall rules strictly to encrypted HomeKit HAP (`ChaCha20-Poly1305` / `SRTP`) and sync ports, and pipe live WebRTC/ADB camera streams purely in RAM over loopback UDP (`0` bytes written to disk).
+- **Automated Secret Redaction, CI Privacy Gates & Supply-Chain Audits:** Runtime log sanitizers strip `Bearer`/`Basic` tokens and credentials before any log line is emitted; automated test suites scan every tracked file to prevent accidental commits of emails, IPs, MACs, or tokens; npm packages ship with **2FA + `0` dependency vulnerabilities (`npm audit`)**; and cloud pipelines isolate credentials exclusively inside **GitHub Encrypted Secrets**.
+
+---
+
 ## How I Build
 
 - **Set-and-Forget Reliability:** Staggered cron schedules, automatic service recovery, and cross-device handoffs so automations stay invisible once deployed.
-- **Safety, Security & Rate-Limit First:** Dry-run previews, read-only health checks, automatic `429` cooldown gates, and offline test suites before touching live APIs. 256 AES Encryption SHA (Post Quantum Computing Encryption) Multiple Layers of Hardening and Security
+- **Rate-Limit & Preflight Discipline:** Dry-run previews, read-only health inspectors (`status.py`), shared cross-repo `HTTP 429 Retry-After` cooldown gates, and offline test suites before touching live APIs.
 - **Cross-Platform Workflow:** Daily driver across **Windows**, **macOS**, **iOS**, and **Linux / Docker / GitHub Actions**.
